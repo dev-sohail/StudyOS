@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>StudyOS · Learning Studio</title>
   <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' rx='22' fill='%232d3fe0'/&gt;&lt;rect x='26' y='24' width='48' height='52' rx='6' fill='%23fff'/&gt;&lt;rect x='36' y='24' width='5' height='52' fill='%23e5484d'/&gt;&lt;rect x='48' y='40' width='20' height='8' fill='%23ffe14d'/&gt;&lt;/svg&gt;" rel="icon" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -155,7 +156,8 @@
   <script src="https://player.vimeo.com/api/player.js"></script>
   <script>
   (function(){
-    var t = localStorage.getItem('studyos-theme') || 'light';
+    var t = 'light';
+    try { t = localStorage.getItem('studyos-theme') || 'light'; } catch (_) {}
     document.documentElement.setAttribute('data-theme', t);
     if (t === 'dark') document.documentElement.classList.add('dark');
   })();
@@ -163,7 +165,7 @@
     var html = document.documentElement;
     var t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', t);
-    localStorage.setItem('studyos-theme', t);
+    try { localStorage.setItem('studyos-theme', t); } catch (_) {}
     if (t === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
     var btn = document.getElementById('themeToggle');
     if (btn) btn.innerHTML = t === 'dark' ? '<i class="fa-solid fa-moon"></i><span id="themeLabel">Dark</span>' : '<i class="fa-solid fa-sun"></i><span id="themeLabel">Light</span>';
@@ -235,7 +237,7 @@
     *::-webkit-scrollbar{width:10px;height:10px}
     *::-webkit-scrollbar-track{background:transparent}
     *::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:10px;border:3px solid transparent;background-clip:content-box}
-    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar-h, 108px) + 24px)}
+    html{scroll-behavior:smooth;scroll-padding-top:128px}
     body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;transition:background-color var(--dur-3),color var(--dur-3)}
     ::selection{background:var(--accent-soft);color:var(--ink)}
     :focus{outline:none}
@@ -258,13 +260,13 @@
     select option{background:var(--surface);color:var(--ink)}
     #learningAppFrame{min-width:0;min-height:100vh;margin-left:0;transition:margin-left var(--dur-3) var(--ease)}
 #topbar{position:sticky;top:0;z-index:80;padding:18px 32px 0;background:linear-gradient(180deg,var(--paper) 70%,transparent)}
-#topbar > .topbar-inner{display:grid;grid-template-columns:minmax(170px,auto) minmax(280px,1.4fr) auto;gap:20px;align-items:center;padding:10px 12px 10px 14px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-3);box-shadow:var(--shadow-2)}
+#topbar > .topbar-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px 10px 14px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-3);box-shadow:var(--shadow-2)}
 html[data-theme="dark"] #topbar > .topbar-inner{border-color:var(--rule-3)}
 @media (max-width:640px){
   #topbar{padding:12px 16px 0;}
   #topbar > .topbar-inner{grid-template-columns:1fr;}
 }
-.topbar-nav{grid-column:1/-1;display:none;}
+.topbar-nav{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding-top:8px;margin-top:2px;border-top:2px dashed var(--rule-2)}
     #topbar .brand-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
     #topbar h1{font:800 16px/1.1 var(--f-display);letter-spacing:-.01em;color:var(--ink)}
     #topbar .leading-tight p{font:500 12px var(--f-body);color:var(--muted);margin-top:2px}
@@ -427,16 +429,20 @@ html[data-theme="dark"] #topbar > .topbar-inner{border-color:var(--rule-3)}
     .rv-tab,.streak-view-tab{padding:7px 14px}
     :is(.today-tab,.rv-tab,.streak-view-tab):hover{color:var(--ink)}
     :is(.today-tab,.rv-tab,.streak-view-tab).active{background:var(--ink);color:var(--paper)}
-    .focus-controls{display:none;position:fixed;top:16px;right:16px;z-index:500;align-items:center;gap:6px}
+    .focus-controls{display:none;position:fixed;top:120px;right:16px;z-index:500;align-items:center;gap:6px}
+    @media (max-width:640px){.focus-controls{top:100px;right:8px}}
     body.focus-mode .focus-controls{display:flex!important}
     .focus-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;font:700 12px var(--f-body);background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r-full);box-shadow:3px 3px 0 rgba(0,0,0,.5);cursor:pointer;white-space:nowrap;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1),background var(--dur-2)}
     .focus-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
     .focus-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,.5)}
     .focus-btn.focus-btn-primary{background:var(--accent);color:var(--accent-ink)}
-    #pomodoroWidget{position:fixed;top:calc(var(--topbar-h, 108px) + 24px);left:16px;z-index:90;padding:10px 16px;background:var(--rail-bg);color:var(--rail-ink);border-radius:var(--r-full);font-size:13px;border:2px solid var(--ink);box-shadow:var(--shadow-3);display:none;align-items:center;gap:12px}
+    #pomodoroWidget{position:fixed;top:120px;left:16px;z-index:90;padding:8px 14px;background:var(--rail-bg);color:var(--rail-ink);border-radius:var(--r-full);font-size:12px;border:2px solid var(--ink);box-shadow:var(--shadow-3);display:none;align-items:center;gap:8px;max-width:calc(100vw - 32px);flex-wrap:wrap;backdrop-filter:blur(4px)}
+    @media (max-width:640px){#pomodoroWidget{top:100px;left:8px;padding:6px 10px;font-size:11px;gap:6px}}
+    @media (min-width:641px) and (max-width:768px){#pomodoroWidget{top:120px;left:8px}}
+    #pomodoroWidget .pomo-time{font:800 18px var(--f-display);font-variant-numeric:tabular-nums}
     #pomodoroWidget.show{display:flex}
     #pomodoroWidget.break{background:var(--teal);color:#fff}
-    #pomodoroWidget .pomo-time{font:800 22px var(--f-display);font-variant-numeric:tabular-nums}
+
     #pomodoroWidget .pomo-phase{font:700 12px var(--f-body);opacity:.75}
     #pomodoroWidget button{padding:5px 11px;border-radius:var(--r-full);background:rgba(255,255,255,.14);color:var(--rail-ink);font:700 12px var(--f-body);border:0;cursor:pointer}
     #pomodoroWidget button:hover{background:rgba(255,255,255,.26)}
@@ -1228,53 +1234,52 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
         </button>
       </div>
 
-      <!-- Right actions -->
-      <div class="flex items-center gap-2 w-full sm:w-auto md:ml-auto">
-        <select id="courseSwitcher" onchange="onCourseSwitcherChange(this.value)" class="px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer max-w-[200px]" title="Switch course" style="background: var(--surface-2); border: 2px solid var(--rule-2); color: var(--ink);">
+      <!-- Desktop actions (course switcher, course builder, namaz, theme) -->
+      <div class="flex items-center gap-2 justify-end flex flex-wrap">
+        <select id="courseSwitcherDesktop" onchange="onCourseSwitcherChange(this.value)" class="px-2.5 py-1.5 rounded-md text-xs font-bold cursor-pointer max-w-[200px]" title="Switch course" style="background: var(--surface-2); border: 2px solid var(--rule-2); color: var(--ink);">
           <option value="">Loading…</option>
         </select>
-        <button class="btn btn-ghost btn-sm" onclick="toggleCourseManagement()" type="button">
-           <i class="fa-solid fa-layer-group"></i>Course Builder
-         </button>
-        <button id="namazBtn" class="btn btn-ghost btn-sm" title="Namaz times & reminders" type="button">
-          <span style="font-size:14px;line-height:1;">🕌</span>
-          <span id="namazNext">Namaz</span>
+        <button class="btn btn-ghost btn-sm" onclick="toggleCourseManagement()" type="button" title="Course Builder">
+          <i class="fa-solid fa-layer-group"></i>Course Builder
         </button>
-        <button id="themeToggle" class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle light/dark theme" type="button">
-          <i class="fa-solid fa-sun"></i>
-          <span id="themeLabel">Light</span>
+        <button id="namazBtnDesktop" class="btn btn-ghost btn-sm" title="Namaz times & reminders" type="button" onclick="window.Namaz && window.Namaz.open()">
+          <span style="font-size:14px;line-height:1;">🕌</span>
+          <span id="namazNextDesktop">Namaz</span>
+        </button>
+        <button id="themeToggleDesktop" class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle light/dark theme" type="button">
+          <i class="fa-solid fa-sun"></i><span id="themeLabelDesktop">Light</span>
         </button>
       </div>
 
-      <!-- Main navigation (desktop only, hidden on mobile - use drawer instead) -->
-      <nav class="topbar-nav hidden md:flex" aria-label="Main navigation">
+<!-- Main navigation (desktop and mobile - always visible) -->
+<nav class="topbar-nav md:flex" aria-label="Main navigation">
         <button class="topnav-item is-active" data-nav="learn" data-target="playerSection" type="button">
-          <i class="fa-solid fa-house"></i><span>Study room</span>
+<i class="fa-solid fa-house"></i><span hidden md:block>Study room</span>
         </button>
         <button class="topnav-item" data-nav="library" data-target="librarySection" type="button">
-          <i class="fa-solid fa-book"></i><span>Library</span>
+<i class="fa-solid fa-book"></i><span hidden md:block>Library</span>
         </button>
         <button class="topnav-item" data-nav="insights" data-target="insightsSection" type="button">
-          <i class="fa-solid fa-chart-line"></i><span>Insights</span>
+<i class="fa-solid fa-chart-line"></i><span hidden md:block>Insights</span>
         </button>
         <button class="topnav-item" data-action="journal" data-nav="journal" type="button" title="Open Daily Journal (D)">
-          <i class="fa-solid fa-calendar"></i><span>Daily Journal</span>
+<i class="fa-solid fa-calendar"></i><span hidden md:block>Daily Journal</span>
         </button>
 
         <span class="topnav-divider" aria-hidden="true"></span>
 
-        <button class="topnav-item hidden" data-action="srs" data-nav="srs" type="button" id="srsNavItem" title="Review due flashcards">
-          <i class="fa-solid fa-brain"></i><span>Review</span>
+        <button class="topnav-item" data-action="srs" data-nav="srs" type="button" id="srsNavItem" title="Review due flashcards">
+          <i class="fa-solid fa-brain"></i><span hidden md:block>Review</span>
           <span class="topnav-badge" id="srsNavBadge" style="display:none;">0</span>
         </button>
         <button class="topnav-item" data-action="flashcards" data-nav="flashcards" type="button">
-          <i class="fa-solid fa-layer-group"></i><span>Flashcards</span>
+<i class="fa-solid fa-layer-group"></i><span hidden md:block>Flashcards</span>
         </button>
         <button class="topnav-item" data-action="focus" data-nav="focus" type="button">
-          <i class="fa-solid fa-crosshairs"></i><span>Deep focus</span>
+<i class="fa-solid fa-crosshairs"></i><span hidden md:block>Deep focus</span>
         </button>
         <button class="topnav-item" data-action="search" data-nav="search" type="button">
-          <i class="fa-solid fa-search"></i><span>Search</span>
+<i class="fa-solid fa-search"></i><span hidden md:block>Search</span>
         </button>
       </nav>
   </div>
@@ -1282,8 +1287,8 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
 
     <!-- Mobile Sidebar Drawer -->
     <div id="sidebarDrawerOverlay" class="fixed inset-0 z-40 bg-black/50 hidden md:hidden" aria-hidden="true" onclick="closeSidebarDrawer()"></div>
-    <aside id="sidebarDrawer" class="fixed inset-y-0 left-0 z-50 w-[var(--sidebar-w)] transform -translate-x-full transition-transform duration-300 ease-out md:hidden" aria-label="Sidebar">
-      <div class="h-full flex flex-col bg-surface border-r-2 border-ink overflow-y-auto">
+    <aside id="sidebarDrawer" class="fixed inset-y-0 right-0 z-[200] w-[var(--sidebar-w)] transform translate-x-full transition-transform duration-300 ease-out md:hidden" aria-label="Sidebar">
+      <div class="h-full flex flex-col bg-surface border-l-2 border-ink overflow-y-auto">
         <!-- Drawer header -->
         <div class="p-4 border-b-2 border-ink flex items-center justify-between">
           <h2 class="text-lg font-bold" style="font-family: var(--f-display); color: var(--ink);">Menu</h2>
@@ -1294,68 +1299,44 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
         <!-- Drawer navigation -->
         <nav class="flex-1 p-4 space-y-2" aria-label="Mobile navigation">
           <button class="topnav-item w-full justify-start is-active" data-nav="learn" data-target="playerSection" type="button">
-            <i class="fa-solid fa-house"></i><span>Study room</span>
+<i class="fa-solid fa-house"></i><span>Study room</span>
           </button>
           <button class="topnav-item w-full justify-start" data-nav="library" data-target="librarySection" type="button">
-            <i class="fa-solid fa-book"></i><span>Library</span>
+<i class="fa-solid fa-book"></i><span>Library</span>
           </button>
           <button class="topnav-item w-full justify-start" data-nav="insights" data-target="insightsSection" type="button">
-            <i class="fa-solid fa-chart-line"></i><span>Insights</span>
+<i class="fa-solid fa-chart-line"></i><span>Insights</span>
           </button>
           <button class="topnav-item w-full justify-start" data-action="journal" data-nav="journal" type="button" title="Open Daily Journal (D)">
-            <i class="fa-solid fa-calendar"></i><span>Daily Journal</span>
+<i class="fa-solid fa-calendar"></i><span>Daily Journal</span>
           </button>
           <hr class="border-ink" />
           <button class="topnav-item w-full justify-start" data-action="flashcards" data-nav="flashcards" type="button">
-            <i class="fa-solid fa-layer-group"></i><span>Flashcards</span>
+<i class="fa-solid fa-layer-group"></i><span>Flashcards</span>
           </button>
           <button class="topnav-item w-full justify-start" data-action="focus" data-nav="focus" type="button">
-            <i class="fa-solid fa-crosshairs"></i><span>Deep focus</span>
+<i class="fa-solid fa-crosshairs"></i><span>Deep focus</span>
           </button>
           <button class="topnav-item w-full justify-start" data-action="search" data-nav="search" type="button">
-            <i class="fa-solid fa-search"></i><span>Search</span>
+<i class="fa-solid fa-search"></i><span>Search</span>
+          </button>
+          <hr class="border-ink" />
+          <select id="courseSwitcher" onchange="onCourseSwitcherChange(this.value)" class="w-full px-3 py-2 rounded-md text-xs font-bold cursor-pointer bg-surface-2 border border-rule-2 text-ink mb-2" title="Switch course">
+            <option value="">Select course</option><option value="course_mvi4tjqi_iyu5yh">Linux</option><option value="course_mvi4u45q_f0fr27">Laravel</option><option value="course_mvi4uchf_0emda2">FastAPI</option><option value="course_mvi4urwh_cibg0m">System Design</option><option value="course_mvi4uze7_me0yi0">VU</option><option value="course_mvi4v70v_754544">Islamic Studies</option><option value="course_mvi4vgbr_655t3e">Soft Skills</option><option value="course_mw38rk0j_0iplmc">New course</option><option value="course_mwv1t2qw_lo5f5s" selected="">New course</option><option value="__new__">+ New course…</option>
+          </select>
+          <button class="topnav-item w-full justify-start" data-action="courseBuilder" data-nav="courseBuilder" type="button" title="Course Builder" onclick="toggleCourseManagement()">
+<i class="fa-solid fa-layer-group"></i><span>Course Builder</span>
+          </button>
+          <button id="namazBtn" class="topnav-item w-full justify-start" data-action="namaz" data-nav="namaz" type="button" title="Namaz times">
+<i class="fa-solid fa-mosque"></i><span id="namazNext">Namaz</span>
+          </button>
+          <button id="themeToggle" class="topnav-item w-full justify-start" data-action="themeToggle" data-nav="themeToggle" type="button" title="Toggle theme" onclick="toggleTheme()">
+<i class="fa-solid fa-sun"></i><span id="themeLabel">Light</span>
           </button>
         </nav>
       </div>
     </aside>
 
-    <!-- Mobile FAB for primary actions -->
-    <div class="md:hidden fixed bottom-6 right-4 z-40">
-      <button id="mobileFab" class="w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-200" 
-              style="background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink);"
-              onclick="toggleMobileFabMenu()" aria-label="Quick actions" aria-expanded="false">
-        <i class="fa-solid fa-plus w-6 h-6" id="fabIcon"></i>
-      </button>
-      <div id="fabMenu" class="absolute bottom-16 right-0 mb-2 opacity-0 invisible transform translate-y-2 transition-all duration-200 space-y-2">
-        <button class="fab-menu-item w-full text-left px-4 py-3 rounded-xl shadow-lg flex items-center gap-3" 
-                style="background: var(--surface); color: var(--ink); border: 2px solid var(--rule-2);"
-                onclick="openCmdk(); closeFabMenu()">
-          <i class="fa-solid fa-search w-5 h-5"></i><span>Search (Cmd+K)</span>
-        </button>
-        <button class="fab-menu-item w-full text-left px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
-                style="background: var(--surface); color: var(--ink); border: 2px solid var(--rule-2);"
-                onclick="window.DailyJournal && window.DailyJournal.open(); closeFabMenu()">
-          <i class="fa-solid fa-calendar w-5 h-5"></i><span>Daily Journal (D)</span>
-        </button>
-        <button class="fab-menu-item w-full text-left px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
-                style="background: var(--surface); color: var(--ink); border: 2px solid var(--rule-2);"
-                onclick="openFlashcards(); closeFabMenu()">
-          <i class="fa-solid fa-layer-group w-5 h-5"></i><span>Flashcards (F)</span>
-        </button>
-        <button class="fab-menu-item w-full text-left px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
-                style="background: var(--surface); color: var(--ink); border: 2px solid var(--rule-2);"
-                onclick="toggleFocusMode(); closeFabMenu()">
-          <i class="fa-solid fa-crosshairs w-5 h-5"></i><span>Deep Focus (Shift+F)</span>
-        </button>
-        <button class="fab-menu-item w-full text-left px-4 py-3 rounded-xl shadow-lg flex items-center gap-3"
-                style="background: var(--surface); color: var(--ink); border: 2px solid var(--rule-2);"
-                onclick="toggleCourseManagement(); closeFabMenu()">
-          <i class="fa-solid fa-book w-5 h-5"></i><span>Course Builder (C)</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- ─────────── MAIN APP SHELL ─────────── -->
     <div id="appShell" class="min-h-0">
 
       <!-- ═══════════ COURSE MANAGEMENT ═══════════ -->
@@ -1680,6 +1661,15 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
                 </button>
                 <button onclick="showTeacherDashboard()" title="Teacher: view imported student reports" type="button">
                   <i class="fa-solid fa-users"></i>Students
+                </button>
+              </div>
+              <div class="tool-group">
+                <span class="tool-label">Tools</span>
+                <button onclick="toggleTranscript()" title="Toggle transcript panel (T)" type="button">
+                  <i class="fa-solid fa-closed-captioning"></i>Transcript
+                </button>
+                <button onclick="showACReport()" title="Session integrity report" type="button">
+                  <i class="fa-solid fa-shield-halved"></i>Integrity
                 </button>
               </div>
             </div>
@@ -2301,7 +2291,7 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
        ═══════════════════════════════════════════════════════════════════════ -->
 
   <!-- Bulk add modal -->
-  <div class="hidden fixed inset-0 z-50 overlay items-center justify-center p-4" id="bulkAddModal" role="dialog" aria-modal="true" aria-labelledby="bulkAddTitle" aria-describedby="bulkAddDesc">
+  <div class="hidden fixed inset-0 z-100 overlay items-center justify-center p-4" id="bulkAddModal" role="dialog" aria-modal="true" aria-labelledby="bulkAddTitle" aria-describedby="bulkAddDesc">
     <div class="modal w-full max-w-lg">
       <div class="modal-head">
         <div class="flex items-center gap-2.5">
@@ -2876,7 +2866,8 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
         setTimeout(fn, delay) { const id = setTimeout(() => { this._timers.delete(id); fn(); }, delay); this._timers.add(id); return id; },
         setInterval(fn, delay) { const id = setInterval(fn, delay); this._timers.add(id); return id; },
         clearAll() { this._timers.forEach(id => { clearTimeout(id); clearInterval(id); }); this._timers.clear(); },
-        clear(id) { clearTimeout(id); clearInterval(id); this._timers.delete(id); }
+        clear(id) { clearTimeout(id); clearInterval(id); this._timers.delete(id); },
+        clearTimeout(id) { this.clear(id); }
       };
       window._U = U;
       window._TM = TimerManager;
@@ -3049,7 +3040,7 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
             width: '100%', height: '100%', videoId: source.mediaId,
             playerVars: Object.assign({ autoplay: cb.autoplay ? 1 : 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, start: Math.floor(startSeconds || 0) }, (location.protocol === 'http:' || location.protocol === 'https:') ? { origin: location.origin } : {}),
             events: {
-              onReady: () => cb.onReady && cb.onReady(this),
+              onReady: () => { try { const iframe = document.getElementById(id); if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); } catch (_) {} cb.onReady && cb.onReady(this); },
               onStateChange: e => cb.onStateChange && cb.onStateChange(e.data),
               onError: e => cb.onError && cb.onError(e.data),
               onPlaybackRateChange: e => cb.onRateChange && cb.onRateChange(e.data),
@@ -3333,7 +3324,17 @@ html[data-theme="dark"] .cb-icon { border-color: var(--rule-3); }
           else { icon.classList.remove('fa-pause'); icon.classList.add('fa-play'); }
         }
       }
-      function onPlayerError(event) { showMessage('Player error: ' + event.data, 'error'); if (playlistAutoAdvance) setTimeout(() => playlistAutoAdvance && advancePlaylist(), 1200); }
+      function onPlayerError(event) {
+        const code = event.data;
+        let msg = 'Player error: ' + code;
+        if (code === 153) msg = 'YouTube error 153: Missing referrer. Try opening the file via a local server (e.g., python -m http.server) instead of file://';
+        else if (code === 101 || code === 150) msg = 'This video does not allow embedding. Watch on YouTube instead.';
+        else if (code === 100) msg = 'Video not found or private.';
+        else if (code === 2) msg = 'Invalid video ID.';
+        else if (code === 5) msg = 'HTML5 player error.';
+        showMessage(msg, 'error');
+        if (playlistAutoAdvance) setTimeout(() => playlistAutoAdvance && advancePlaylist(), 1200);
+      }
       function onPlayerRateChange(event) {
         const rate = Number(event.data); if (!Number.isFinite(rate) || rate <= 0) return;
         currentPlaybackRate = rate; updateSpeedUI(rate); showSpeedOverlay(rate); updateMobileSpeedDisplay(rate);
@@ -3528,7 +3529,7 @@ hero.querySelectorAll('[data-hero-select]').forEach(el => el.addEventListener('c
         let bar = $('playlistPlayingBar'); if (bar) bar.remove();
         bar = document.createElement('div');
         bar.id = 'playlistPlayingBar';
-        bar.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 flex items-center gap-3 text-sm';
+        bar.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-100 px-4 py-2.5 flex items-center gap-3 text-sm';
         bar.style.cssText += 'background:var(--rail-bg);color:var(--rail-ink);border:2px solid var(--ink);border-radius:var(--r-2);box-shadow:var(--shadow-3);';
         const cur = adHocPlaylist[adHocPlaylistIndex];
         const title = (cur && cur.title) || (cur && cur.url) || '';
@@ -4001,16 +4002,16 @@ function getNextIncompleteLesson() {
         const overlay = $('sidebarDrawerOverlay');
         const toggleBtn = $('sidebarDrawerToggle');
         if (!drawer || !overlay) return;
-        const isOpen = !drawer.classList.contains('-translate-x-full');
+        const isOpen = !drawer.classList.contains('translate-x-full');
         if (isOpen) {
-          drawer.classList.add('-translate-x-full');
+          drawer.classList.add('translate-x-full');
           overlay.classList.add('hidden');
           overlay.setAttribute('aria-hidden', 'true');
           toggleBtn?.setAttribute('aria-expanded', 'false');
           toggleBtn?.focus();
           window._FM && window._FM.close(drawer);
         } else {
-          drawer.classList.remove('-translate-x-full');
+          drawer.classList.remove('translate-x-full');
           overlay.classList.remove('hidden');
           overlay.setAttribute('aria-hidden', 'false');
           toggleBtn?.setAttribute('aria-expanded', 'true');
@@ -4026,7 +4027,7 @@ function closeSidebarDrawer() {
         const overlay = $('sidebarDrawerOverlay');
         const toggleBtn = $('sidebarDrawerToggle');
         if (!drawer || !overlay) return;
-        drawer.classList.add('-translate-x-full');
+        drawer.classList.add('translate-x-full');
         overlay.classList.add('hidden');
         overlay.setAttribute('aria-hidden', 'true');
         toggleBtn?.setAttribute('aria-expanded', 'false');
@@ -4044,7 +4045,7 @@ function closeSidebarDrawer() {
         drawer.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
         drawer.addEventListener('touchend', (e) => {
           const deltaX = e.changedTouches[0].clientX - touchStartX;
-          if (deltaX < -80) closeSidebarDrawer(); // Swipe left to close
+          if (deltaX > 80) closeSidebarDrawer(); // Swipe right to close
         }, { passive: true });
       }
 
@@ -4065,70 +4066,6 @@ function closeSidebarDrawer() {
             first.focus();
           }
         }, {});
-      }
-
-      // Mobile FAB menu
-      function toggleMobileFabMenu() {
-        const fab = $('mobileFab');
-        const menu = $('fabMenu');
-        const icon = $('fabIcon');
-        if (!fab || !menu || !icon) return;
-        const isOpen = !menu.classList.contains('invisible');
-        if (isOpen) {
-          closeFabMenu();
-        } else {
-          menu.classList.remove('opacity-0', 'invisible', 'translate-y-2');
-          icon.classList.remove('fa-plus');
-          icon.classList.add('fa-xmark');
-          fab.setAttribute('aria-expanded', 'true');
-          // Focus first menu item
-          setTimeout(() => {
-            const firstItem = menu.querySelector('.fab-menu-item');
-            if (firstItem) firstItem.focus();
-          }, 50);
-          // Close on click outside - tracked by EventManager
-          window._EM && window._EM.add(document, 'click', (e) => {
-            if (!fab.contains(e.target) && !menu.contains(e.target)) {
-              closeFabMenu();
-            }
-          }, { capture: true }, 'fab-menu-click');
-        }
-      }
-      function closeFabMenu() {
-        const menu = $('fabMenu');
-        const icon = $('fabIcon');
-        const fab = $('mobileFab');
-        if (!menu || !icon || !fab) return;
-        menu.classList.add('opacity-0', 'invisible', 'translate-y-2');
-        icon.classList.remove('fa-xmark');
-        icon.classList.add('fa-plus');
-        fab.setAttribute('aria-expanded', 'false');
-        fab.focus();
-      }
-
-      function initFabMenuKeyboard() {
-        const menu = $('fabMenu');
-        if (!menu) return;
-        menu.addEventListener('keydown', (e) => {
-          const items = [...menu.querySelectorAll('.fab-menu-item')];
-          if (!items.length) return;
-          const current = document.activeElement;
-          const idx = items.indexOf(current);
-          if (idx === -1) return;
-          if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            items[(idx + 1) % items.length].focus();
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            items[(idx - 1 + items.length) % items.length].focus();
-          } else if (e.key === 'Home') {
-            e.preventDefault();
-            items[0].focus();
-          } else if (e.key === 'End') {
-            e.preventDefault();
-            items[items.length - 1].focus();
-          }
-        });
       }
 
       function cmSetView(mode) {
@@ -4275,10 +4212,11 @@ function closeSidebarDrawer() {
         showMessage('Course duplicated.');
       }
       function updateCourseSwitcher() {
-        const sel = $('courseSwitcher'); if (!sel) return;
         const store = loadCoursesStore();
         const activeId = currentCourse ? currentCourse.id : '';
-        sel.innerHTML = store.courses.map(c => '<option value="' + U.esc(c.id) + '"' + (c.id === activeId ? ' selected' : '') + '>' + U.esc(c.name || 'Untitled') + '</option>').join('') + '<option value="__new__">+ New course…</option>';
+        const options = store.courses.map(c => '<option value="' + U.esc(c.id) + '"' + (c.id === activeId ? ' selected' : '') + '>' + U.esc(c.name || 'Untitled') + '</option>').join('') + '<option value="__new__">+ New course…</option>';
+        const sel = $('courseSwitcher'); if (sel) sel.innerHTML = options;
+        const selD = $('courseSwitcherDesktop'); if (selD) selD.innerHTML = options;
       }
       function onCourseSwitcherChange(value) {
         if (value === '__new__') { createNewCoursePrompt(); updateCourseSwitcher(); return; }
@@ -5519,7 +5457,9 @@ function renderCourseManageStats() { if (!currentCourse) return; const s = getCo
         window._TM && window._TM.setTimeout(() => URL.revokeObjectURL(url), 1000);
         showMessage('Report downloaded.');
       }
-      function showTeacherDashboard() { openModal('Teacher Dashboard', '<p class="text-sm text-center py-6" style="color:var(--muted);">Import student report files here to view progress.</p>'); }
+      function showTeacherDashboard() {
+        openModal('Teacher Dashboard', '<div class="space-y-3 text-sm" style="color:var(--ink-2);"><p>Import student report files (.json) to compare progress across learners.</p><div class="mt-3"><input type="file" id="teacherImportFile" accept=".json" class="w-full px-2 py-1.5 text-sm" style="border:2px solid var(--rule-2);border-radius:var(--r-2);"><p class="text-xs mt-2" style="color:var(--muted);">Export a report from the "Send report" button to generate a file.</p></div></div>');
+      }
       function openModal(title, bodyHtml, onReady) {
         /**
          * Open a modal dialog with custom HTML content.
@@ -5538,7 +5478,7 @@ function renderCourseManageStats() { if (!currentCourse) return; const s = getCo
         overlay.querySelector('[data-close]').addEventListener('click', close);
         overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
         document.addEventListener('keydown', escH);
-        if (onReady) onReady();
+        if (onReady) onReady(overlay);
         return overlay;
       }
 
@@ -5624,7 +5564,12 @@ function renderCourseManageStats() { if (!currentCourse) return; const s = getCo
         ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
       }
       function closeQuizOverlay() { const q = $('quizOverlay'); if (q) q.remove(); }
-      function openQuiz() { showMessage('Quiz features require a quiz-type lesson.', 'info'); }
+      function openQuiz() {
+        if (!currentCourseLessonId) { showMessage('Open a course lesson first.', 'info'); return; }
+        const l = getLessonById(currentCourseLessonId);
+        if (!l || getLessonType(l) !== 'quiz') { showMessage('This lesson is not a quiz. Open a quiz-type lesson first.', 'info'); return; }
+        showMessage('Opening quiz…', 'info');
+      }
 
       /* ---------- Content editor ---------- */
       function openContentEditor(lessonId) {
@@ -6004,7 +5949,12 @@ async function importFromYouTubePlaylist() {
       function endAC() { if (!acSession.startedAt) return null; acSession.endedAt = Date.now(); acSession.durationMs = acSession.endedAt - acSession.startedAt; const all = U.read(K.AC, []); all.push(Object.assign({}, acSession, { when: Date.now() })); U.write(K.AC, all.slice(-50)); acSession.startedAt = null; return acSession; }
       window.addEventListener('blur', () => { if (acSession.startedAt) acSession.blurCount++; });
       document.addEventListener('visibilitychange', () => { if (acSession.startedAt && document.hidden) acSession.focusLost++; });
-      function showACReport() { openModal('Session Integrity', '<p class="text-sm text-center py-6" style="color:var(--muted);">No sessions recorded yet.</p>'); }
+      function showACReport() {
+        const d = getStreakData(); const activeDays = d.activeDates ? Object.keys(d.activeDates).length : 0;
+        const totalSec = d.totalSeconds || 0;
+        const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60);
+        openModal('Session Integrity', '<div class="space-y-3 text-sm" style="color:var(--ink-2);"><p>Active days: <strong style="color:var(--ink);">' + activeDays + '</strong></p><p>Total learning time: <strong style="color:var(--ink);">' + h + 'h ' + m + 'm</strong></p><p>Current streak: <strong style="color:var(--ink);">' + (d.currentStreak || 0) + '</strong> days</p><p>Longest streak: <strong style="color:var(--ink);">' + (d.longestStreak || 0) + '</strong> days</p><p style="color:var(--muted);font-size:12px;">Data stored locally in your browser.</p></div>');
+      }
 
       /* ---------- Transcript ---------- */
       let currentTranscript = null;
@@ -6223,7 +6173,10 @@ async function importFromYouTubePlaylist() {
         if (!currentCourse) { showMessage('No course loaded.', 'error'); return; }
         const s = getCourseStats(); if (!s.total) { showMessage('No lessons in the course yet.', 'error'); return; }
         if (s.completed === s.total) { openModal('Completion forecast', '<p class="text-sm text-center py-6" style="color:var(--ink-2);">🎉 Course complete.</p>'); return; }
-        openModal('Completion forecast', '<p class="text-sm text-center py-6" style="color:var(--ink-2);">Not enough data yet. Keep studying for a few more days.</p>');
+        const d = getStreakData(); const activeDays = (d.activeDates ? Object.keys(d.activeDates).length : 0);
+        const remaining = s.total - s.completed;
+        const pace = activeDays > 0 ? (s.completed / activeDays).toFixed(1) : '0';
+        openModal('Completion forecast', '<div class="space-y-3 text-sm" style="color:var(--ink-2);"><p><strong style="color:var(--ink);">' + remaining + '</strong> lessons remaining out of <strong style="color:var(--ink);">' + s.total + '</strong>.</p><p>Current pace: ~<strong style="color:var(--ink);">' + pace + '</strong> lessons per active day.</p><p>Estimated: <strong style="color:var(--ink);">' + (pace > 0 ? Math.ceil(remaining / pace) : '∞') + '</strong> more active days to finish.</p><p style="color:var(--muted);font-size:12px;">Based on ' + activeDays + ' active days recorded.</p></div>');
       }
       function showLessonTimeChart() {
         if (!currentCourse) { showMessage('No course loaded.', 'error'); return; }
@@ -6260,9 +6213,17 @@ async function importFromYouTubePlaylist() {
       async function loadChapters() {
         if (!currentCourseLessonId) { showMessage('Open a course lesson first.', 'error'); return; }
         const l = getLessonById(currentCourseLessonId); if (!l || !l.url) return;
-        const vid = getYouTubeId(l.url); if (!vid) return;
+        const vid = getYouTubeId(l.url); if (!vid) { showMessage('Not a YouTube video.', 'error'); return; }
         showMessage('Fetching chapters…', 'info');
-        showMessage('No chapters found. Use "Add chapters" to paste them manually.', 'error');
+        try {
+          const res = await fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=' + vid + '&format=json');
+          if (!res.ok) throw new Error('fetch failed');
+          const data = await res.json();
+          const title = data.title || '';
+          showMessage('Video: ' + title + '. Use "Add chapters" to paste them from the description.', 'info');
+        } catch (e) {
+          showMessage('Could not fetch info. Use "Add chapters" to paste chapters manually.', 'error');
+        }
       }
       function addManualChapters() {
         if (!currentCourseLessonId) { showMessage('Open a course lesson first.', 'error'); return; }
@@ -6307,7 +6268,7 @@ async function importFromYouTubePlaylist() {
         function showSwipeIndicator(text, side) {
           if (swipeIndicator) swipeIndicator.remove();
           swipeIndicator = document.createElement('div');
-          swipeIndicator.className = 'fixed z-50 px-4 py-2 rounded-lg text-white text-sm font-mono transition-opacity duration-200';
+          swipeIndicator.className = 'fixed z-100 px-4 py-2 rounded-lg text-white text-sm font-mono transition-opacity duration-200';
           swipeIndicator.style.cssText = side === 'left' ? 'left: 16px; bottom: 100px;' : side === 'right' ? 'right: 16px; bottom: 100px;' : 'left: 50%; bottom: 100px; transform: translateX(-50%);';
           swipeIndicator.style.background = 'rgba(0,0,0,0.8)';
           swipeIndicator.style.backdropFilter = 'blur(8px)';
@@ -6442,7 +6403,7 @@ async function importFromYouTubePlaylist() {
         const lessonId = lessonEl.dataset.lessonId;
         const moduleId = lessonEl.dataset.moduleId;
         const menu = document.createElement('div');
-        menu.className = 'context-menu fixed z-50 rounded-xl shadow-xl overflow-hidden';
+        menu.className = 'context-menu fixed z-100 rounded-xl shadow-xl overflow-hidden';
         menu.style.cssText = `left: ${x}px; top: ${y}px; min-width: 180px; background: var(--surface); border: 2px solid var(--rule-2);`;
         menu.innerHTML = `
           <button class="w-full text-left px-4 py-3 flex items-center gap-3 border-b border-rule-2" style="background: var(--surface); color: var(--ink);" onclick="loadLessonById('${lessonId}'); closeContextMenu()">
@@ -6477,7 +6438,7 @@ async function importFromYouTubePlaylist() {
 
         const moduleId = moduleEl.dataset.moduleId;
         const menu = document.createElement('div');
-        menu.className = 'context-menu fixed z-50 rounded-xl shadow-xl overflow-hidden';
+        menu.className = 'context-menu fixed z-100 rounded-xl shadow-xl overflow-hidden';
         menu.style.cssText = `left: ${x}px; top: ${y}px; min-width: 180px; background: var(--surface); border: 2px solid var(--rule-2);`;
         menu.innerHTML = `
           <button class="w-full text-left px-4 py-3 flex items-center gap-3 border-b border-rule-2" style="background: var(--surface); color: var(--ink);" onclick="addLessonToModule('${moduleId}'); this.closest('.context-menu').remove()">
@@ -6759,11 +6720,8 @@ async function importFromYouTubePlaylist() {
       }
       
       function injectToolbarButtons() {
-        const bar = document.querySelector('.study-tools'); if (!bar) return;
-        if (bar.querySelector('[data-st-tools]')) return;
-        const mk = (label, icon, handler) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.stTools = '1'; b.innerHTML = icon + '<span>' + label + '</span>'; b.addEventListener('click', handler); bar.appendChild(b); };
-        mk('Transcript', '<i class="fa-solid fa-closed-captioning"></i>', toggleTranscript);
-        mk('Integrity', '<i class="fa-solid fa-shield-halved"></i>', showACReport);
+        // Already included in static HTML — no-op to prevent duplicates
+        return;
       }
       function boot() {
         const step = (name, fn) => { try { fn(); } catch (e) { console.error('[boot] ' + name + ' failed:', e); } };
@@ -6791,9 +6749,9 @@ async function importFromYouTubePlaylist() {
         step('bindBackup', () => { const bs = $('backupSection'); if (bs) bs.addEventListener('toggle', () => { if (bs.open) updateStorageDebug(); else updateStorageKeyCountOnly(); }); updateStorageKeyCountOnly(); });
         step('bindBulkModal', () => { const bam = $('bulkAddModal'); if (bam) bam.addEventListener('click', e => { if (e.target === bam) closeBulkAddModal(); }); });
         step('bindTopNav', () => { document.querySelectorAll('#topbar .topnav-item').forEach(item => item.addEventListener('click', () => activateNavItem(item))); });
+        step('syncTopbarHeight', () => { const tb = $('topbar'); if (tb) { const sync = () => { document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px'); }; sync(); window.addEventListener('resize', sync); } });
         step('initMobileSwipeGestures', initMobileSwipeGestures);
         step('initLongPressMenus', initLongPressMenus);
-        step('initFabMenuKeyboard', initFabMenuKeyboard);
         step('initSidebarDrawerSwipe', initSidebarDrawerSwipe);
         step('initSidebarDrawerFocusTrap', initSidebarDrawerFocusTrap);
         // Keyboard shortcuts
@@ -6816,12 +6774,9 @@ async function importFromYouTubePlaylist() {
 if (event.key === 'Escape') {
             if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
             if (document.body.classList.contains('focus-mode')) { toggleFocusMode(false); return; }
-            // Close mobile FAB menu
-            const fabMenu = $('fabMenu');
-            if (fabMenu && !fabMenu.classList.contains('invisible')) { closeFabMenu(); return; }
             // Close mobile sidebar drawer
             const sidebarDrawer = $('sidebarDrawer');
-            if (sidebarDrawer && !sidebarDrawer.classList.contains('-translate-x-full')) { closeSidebarDrawer(); return; }
+            if (sidebarDrawer && !sidebarDrawer.classList.contains('translate-x-full')) { closeSidebarDrawer(); return; }
             // Close type chooser modal
             if (!$('typeChooserModal') || $('typeChooserModal').classList.contains('hidden')) return;
             closeTypeChooser(); return;
@@ -6910,7 +6865,6 @@ if (event.key === 'Escape') {
         addModuleToActiveCourse, captureLessonScopedData, restoreLessonScopedData, showUndoToast, undoLastDelete,
         emitNotif, NotifPriority, checkStreakNotifs, checkLessonNotifs, startNotifLoop,
         initModulesDragDrop,
-        toggleMobileFabMenu, closeFabMenu,
          toggleLessonComplete,
          toggleLessonPracticed, toggleLessonMastered,
          getFlashcards, saveFlashcards, addFlashcard, updateFlashcard, deleteFlashcard, getFlashcardsForLesson, getDueFlashcards, reviewFlashcard, newFlashcardId,
@@ -7555,5 +7509,6 @@ if (event.key === 'Escape') {
   else init();
 })();
 </script>
+</div>
 </body>
 </html>
